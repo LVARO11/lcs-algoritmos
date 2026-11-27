@@ -82,6 +82,73 @@ def lcs_dinamica(x, y):
 
 
 # ---------------------------------------------------------------------------
+# Versión B: Hirschberg (divide y vencerás en espacio lineal)
+# ---------------------------------------------------------------------------
+
+def ultima_fila(x, y):
+    """Última fila de la tabla L de x contra y, guardando solo dos filas.
+
+    Devuelve una lista F de longitud len(y)+1 con F[j] = |LCS(x, y[:j])|.
+    Tiempo O(len(x) * len(y)), memoria O(len(y)).
+    """
+    anterior = [0] * (len(y) + 1)
+    for xi in x:
+        actual = [0] * (len(y) + 1)
+        for j in range(1, len(y) + 1):
+            if xi == y[j - 1]:
+                actual[j] = anterior[j - 1] + 1
+            elif anterior[j] >= actual[j - 1]:
+                actual[j] = anterior[j]
+            else:
+                actual[j] = actual[j - 1]
+        anterior = actual
+    return anterior
+
+
+def lcs_hirschberg(x, y):
+    """LCS con el algoritmo de Hirschberg (1975).
+
+    1. Se parte x por la mitad: x = izq + der.
+    2. Con ultima_fila se calcula, hacia delante, |LCS(izq, y[:k])| para todo k,
+       y hacia atrás (cadenas invertidas) |LCS(der, y[k:])| para todo k.
+    3. El k que maximiza la suma es un punto por el que pasa una LCS óptima.
+    4. Se resuelven por recursión (izq, y[:k]) y (der, y[k:]) y se concatenan.
+
+    Como la LCS de (x, y) también lo es de (y, x), se pone como y la cadena
+    más corta para que las filas ocupen O(min(n, m)).
+    """
+    if len(y) > len(x):
+        x, y = y, x
+    return _hirschberg(x, y)
+
+
+def _hirschberg(x, y):
+    if not x or not y:
+        return ""
+    if len(x) == 1:
+        return x if x in y else ""
+    if len(y) == 1:
+        return y if y in x else ""
+
+    mitad = len(x) // 2
+    izq, der = x[:mitad], x[mitad:]
+    k = punto_de_corte(izq, der, y)
+    return _hirschberg(izq, y[:k]) + _hirschberg(der, y[k:])
+
+
+def punto_de_corte(izq, der, y):
+    """Devuelve el k que maximiza |LCS(izq, y[:k])| + |LCS(der, y[k:])|.
+
+    Va en una función aparte para que las dos filas se liberen antes de
+    bajar en la recursión: así nunca hay más de dos filas vivas a la vez.
+    """
+    delante = ultima_fila(izq, y)
+    detras = ultima_fila(der[::-1], y[::-1])
+    m = len(y)
+    return max(range(m + 1), key=lambda k: delante[k] + detras[m - k])
+
+
+# ---------------------------------------------------------------------------
 # Utilidades para comprobar resultados
 # ---------------------------------------------------------------------------
 
@@ -89,3 +156,10 @@ def es_subsecuencia(s, t):
     """True si s se puede obtener borrando caracteres de t (sin reordenar)."""
     resto = iter(t)
     return all(c in resto for c in s)
+
+
+VERSIONES = {
+    "A_recursiva": lcs_recursiva,
+    "B_hirschberg": lcs_hirschberg,
+    "C_dinamica": lcs_dinamica,
+}
