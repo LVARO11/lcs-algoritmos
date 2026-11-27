@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: all test rapido limpiar
+.PHONY: all test rapido cuadricula limpiar
 
 all:
 	$(PYTHON) main.py
@@ -11,5 +11,8 @@ test:
 rapido:
 	$(PYTHON) main.py --rapido
 
+cuadricula:
+	$(PYTHON) cuadricula.py
+
 limpiar:
-	rm -f resultados/*_rapido.* 
+	rm -f resultados/*_rapido.*

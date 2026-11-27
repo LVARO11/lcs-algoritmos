@@ -11,16 +11,15 @@ versiones, en paralelo a la LCS: recursión ingenua (recalcula subproblemas)
 y programación dinámica tabular. La reconstrucción del camino, si hay
 empate entre arriba e izquierda, elige arriba (como el cuaderno de clase).
 
-El código de lista se indica en CODIGO_LISTA o con --codigo. Mientras
-esté a None, el programa calcula los cinco casos.
+Uso la fila 3 del dataset (CODIGO_LISTA). Con --codigo N se puede probar
+otra fila; con CODIGO_LISTA = None se calculan las cinco.
 """
 import argparse
 import csv
 from pathlib import Path
 
-# [CODIGO_LISTA] Número de lista de Álvaro en dataset_alumnos.csv (1 a 5).
-# Déjalo en None hasta que lo confirme.
-CODIGO_LISTA = None  # pendiente de Álvaro (1-5)
+# Fila de datos/dataset_alumnos.csv que uso (1 a 5).
+CODIGO_LISTA = 3
 
 CARPETA = Path(__file__).resolve().parent
 CSV_ALUMNOS = CARPETA / "datos" / "dataset_alumnos.csv"
