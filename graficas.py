@@ -1,4 +1,4 @@
-"""Tablas y gráficas a partir de resultados/mediciones.csv."""
+"""Gráficas a partir de resultados/mediciones.csv."""
 import csv
 import math
 import sys
@@ -74,7 +74,7 @@ def grafica_peor_caso(filas, sufijo):
 
 
 def pendiente_loglog(puntos, campo):
-    """Pendiente de log(campo) frente a log(n): el exponente k de n^k."""
+    """Pendiente en escala log-log, o sea el exponente de n."""
     xs = [math.log(p["n"]) for p in puntos]
     ys = [math.log(p[campo]) for p in puntos]
     mx, my = sum(xs) / len(xs), sum(ys) / len(ys)

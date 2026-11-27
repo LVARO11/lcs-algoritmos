@@ -1,4 +1,4 @@
-"""Pruebas de la cuadrícula de suma máxima (clase del 24/11)."""
+"""Pruebas de la cuadrícula (clase del 24/11)."""
 import unittest
 
 from cuadricula import (EJEMPLO_CLASE, build_dp_table, cargar_matriz,
@@ -45,7 +45,7 @@ class DatasetAlumnos(unittest.TestCase):
                 self.assertEqual(suma_camino(grid, r["camino"]), r["optimo"])
 
     def test_voraz_no_siempre_optimo(self):
-        """Al menos uno de los cinco casos debe mostrar que el voraz falla."""
+        """El voraz falla en algún caso."""
         fallos = []
         for codigo in range(1, 6):
             r = resumir(cargar_matriz(codigo))

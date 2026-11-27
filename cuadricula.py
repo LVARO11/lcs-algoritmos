@@ -1,18 +1,7 @@
-"""Camino de suma máxima en una cuadrícula (clase del 24/11).
+"""Suma máxima en una cuadrícula (clase del 24/11).
 
-Dada una matriz de enteros, se busca un camino de la esquina superior
-izquierda (0, 0) a la inferior derecha (m-1, n-1) moviéndose solo a la
-derecha o hacia abajo, de forma que la suma de las casillas visitadas
-sea máxima.
-
-El 24/11 Bernardo presentó este problema como parte de la Actividad 1,
-con un dataset de cinco matrices 4×5 (código de lista 1 a 5). Hay dos
-versiones, en paralelo a la LCS: recursión ingenua (recalcula subproblemas)
-y programación dinámica tabular. La reconstrucción del camino, si hay
-empate entre arriba e izquierda, elige arriba (como el cuaderno de clase).
-
-Uso la fila 3 del dataset (CODIGO_LISTA). Con --codigo N se puede probar
-otra fila; con CODIGO_LISTA = None se calculan las cinco.
+Solo derecha o abajo. Hay versión recursiva y con tabla, como en la LCS.
+Si empatan, elijo arriba. Uso la fila 3; con --codigo N pruebo otra.
 """
 import argparse
 import csv
@@ -33,18 +22,7 @@ EJEMPLO_CLASE = [
 
 
 def max_path_sum_recursiva(grid, contador=None, veces_origen=None):
-    """Suma máxima por recursión ingenua, sin guardar resultados.
-
-    f(i, j) es la mejor suma al llegar a (i, j) desde (0, 0):
-        f(0, 0) = M[0][0]
-        primera fila: solo desde la izquierda
-        primera columna: solo desde arriba
-        resto: M[i][j] + máx(f(i-1, j), f(i, j-1))
-
-    Si se pasa `contador` (una lista [0]), se suma 1 por cada llamada.
-    Si se pasa `veces_origen` (una lista [0]), se suma 1 cada vez que
-    se calcula f(0, 0).
-    """
+    """Sin guardar nada. Cada celda suma el máximo de llegar desde arriba o desde la izquierda."""
     def f(i, j):
         if contador is not None:
             contador[0] += 1
@@ -80,16 +58,13 @@ def build_dp_table(grid):
 
 
 def max_path_sum(grid):
-    """Suma máxima con programación dinámica tabular. Θ(m·n) tiempo y memoria."""
+    """Suma máxima con la tabla. Tiempo y memoria Θ(m·n)."""
     dp = build_dp_table(grid)
     return dp[-1][-1] if dp else 0
 
 
 def reconstruir_camino(grid, dp=None):
-    """Lista de celdas (i, j) del camino óptimo, de origen a destino.
-
-    Recorre dp hacia atrás. Si arriba e izquierda empatan, se elige arriba.
-    """
+    """Camino óptimo. Si empatan arriba e izquierda, elijo arriba."""
     if dp is None:
         dp = build_dp_table(grid)
     if not dp:
@@ -116,11 +91,7 @@ def suma_camino(grid, camino):
 
 
 def voraz_vecino_mayor(grid):
-    """Camino que en cada casilla va al vecino (derecha o abajo) de mayor valor.
-
-    No garantiza el óptimo. Si hay empate, va hacia abajo. Devuelve
-    (suma, camino).
-    """
+    """En cada paso va al vecino mayor. No siempre acierta."""
     m, n = len(grid), len(grid[0])
     i = j = 0
     camino = [(0, 0)]
@@ -158,7 +129,7 @@ def codigos_disponibles(ruta=None):
 
 
 def resumir(grid, etiqueta=""):
-    """Calcula PD, recursión (si la matriz es pequeña), voraz y camino."""
+    """PD, recursión si cabe, voraz y el camino."""
     dp = build_dp_table(grid)
     optimo = dp[-1][-1]
     camino = reconstruir_camino(grid, dp)
@@ -204,7 +175,7 @@ def texto_resumen(r):
 
 
 def ejecutar(codigo=None):
-    """Imprime el ejemplo de clase y los casos del dataset."""
+    """Imprime el ejemplo de clase y la fila del dataset."""
     print(texto_resumen(resumir(EJEMPLO_CLASE, "Ejemplo de clase 3×3")))
     codigo = CODIGO_LISTA if codigo is None else codigo
     if codigo is not None:

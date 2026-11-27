@@ -1,30 +1,13 @@
-"""Tres algoritmos para la subsecuencia común más larga (LCS) de dos cadenas.
+"""Tres formas de calcular la LCS de dos cadenas.
 
-    A. lcs_recursiva  -> recursión directa, sin memorización.
-    B. lcs_hirschberg -> divide y vencerás de Hirschberg (espacio lineal).
-    C. lcs_dinamica   -> programación dinámica tabular con reconstrucción.
-
-Las tres devuelven una LCS (la cadena), no solo su longitud. Si hay varias
-LCS posibles, cada versión puede devolver una distinta, pero todas tienen
-la misma longitud. No se usa ninguna librería externa.
+A es recursiva, B es Hirschberg y C usa una tabla.
+Devuelven la cadena, no solo la longitud.
 """
 
 
-# ---------------------------------------------------------------------------
-# Versión A: recursiva directa
-# ---------------------------------------------------------------------------
-
+# Versión A, recursiva
 def lcs_recursiva(x, y, contador=None):
-    """LCS por la definición recursiva, sin guardar resultados intermedios.
-
-    Recurrencia sobre los prefijos x[:i] e y[:j]:
-        LCS(i, 0) = LCS(0, j) = ""
-        si x[i-1] == y[j-1]:  LCS(i, j) = LCS(i-1, j-1) + x[i-1]
-        si no:                LCS(i, j) = la más larga de LCS(i-1, j) y LCS(i, j-1)
-
-    Coste exponencial: los mismos (i, j) se recalculan muchas veces.
-    Si se pasa `contador` (una lista [0]), se suma 1 por cada llamada.
-    """
+    """Sin guardar nada. Si coinciden se añade la letra; si no, la rama más larga."""
     def resolver(i, j):
         if contador is not None:
             contador[0] += 1
@@ -39,12 +22,8 @@ def lcs_recursiva(x, y, contador=None):
     return resolver(len(x), len(y))
 
 
-# ---------------------------------------------------------------------------
-# Versión C: programación dinámica tabular
-# ---------------------------------------------------------------------------
-
 def tabla_lcs(x, y):
-    """Tabla L de (n+1) x (m+1): L[i][j] = longitud de la LCS de x[:i] e y[:j]."""
+    """Longitud de la LCS de cada par de prefijos."""
     n, m = len(x), len(y)
     L = [[0] * (m + 1) for _ in range(n + 1)]
     for i in range(1, n + 1):
@@ -60,12 +39,9 @@ def tabla_lcs(x, y):
     return L
 
 
+# Versión C, con tabla
 def lcs_dinamica(x, y):
-    """Rellena la tabla completa y reconstruye una LCS recorriéndola hacia atrás.
-
-    No hace falta una segunda tabla de decisiones: en cada celda se ve
-    de dónde salió el valor comparando con sus vecinas.
-    """
+    """Rellena la tabla y recupera una cadena yendo hacia atrás."""
     L = tabla_lcs(x, y)
     i, j = len(x), len(y)
     letras = []
@@ -81,16 +57,8 @@ def lcs_dinamica(x, y):
     return "".join(reversed(letras))
 
 
-# ---------------------------------------------------------------------------
-# Versión B: Hirschberg (divide y vencerás en espacio lineal)
-# ---------------------------------------------------------------------------
-
 def ultima_fila(x, y):
-    """Última fila de la tabla L de x contra y, guardando solo dos filas.
-
-    Devuelve una lista F de longitud len(y)+1 con F[j] = |LCS(x, y[:j])|.
-    Tiempo O(len(x) * len(y)), memoria O(len(y)).
-    """
+    """Última fila de la tabla, guardando solo dos filas."""
     anterior = [0] * (len(y) + 1)
     for xi in x:
         actual = [0] * (len(y) + 1)
@@ -105,18 +73,9 @@ def ultima_fila(x, y):
     return anterior
 
 
+# Versión B, Hirschberg
 def lcs_hirschberg(x, y):
-    """LCS con el algoritmo de Hirschberg (1975).
-
-    1. Se parte x por la mitad: x = izq + der.
-    2. Con ultima_fila se calcula, hacia delante, |LCS(izq, y[:k])| para todo k,
-       y hacia atrás (cadenas invertidas) |LCS(der, y[k:])| para todo k.
-    3. El k que maximiza la suma es un punto por el que pasa una LCS óptima.
-    4. Se resuelven por recursión (izq, y[:k]) y (der, y[k:]) y se concatenan.
-
-    Como la LCS de (x, y) también lo es de (y, x), se pone como y la cadena
-    más corta para que las filas ocupen O(min(n, m)).
-    """
+    """Parte una cadena por la mitad y junta las dos mitades. Gasta poca memoria."""
     if len(y) > len(x):
         x, y = y, x
     return _hirschberg(x, y)
@@ -137,23 +96,15 @@ def _hirschberg(x, y):
 
 
 def punto_de_corte(izq, der, y):
-    """Devuelve el k que maximiza |LCS(izq, y[:k])| + |LCS(der, y[k:])|.
-
-    Va en una función aparte para que las dos filas se liberen antes de
-    bajar en la recursión: así nunca hay más de dos filas vivas a la vez.
-    """
+    """Dónde cortar y para que la suma de las dos mitades sea máxima."""
     delante = ultima_fila(izq, y)
     detras = ultima_fila(der[::-1], y[::-1])
     m = len(y)
     return max(range(m + 1), key=lambda k: delante[k] + detras[m - k])
 
 
-# ---------------------------------------------------------------------------
-# Utilidades para comprobar resultados
-# ---------------------------------------------------------------------------
-
 def es_subsecuencia(s, t):
-    """True si s se puede obtener borrando caracteres de t (sin reordenar)."""
+    """True si s sale de t borrando letras, sin cambiar el orden."""
     resto = iter(t)
     return all(c in resto for c in s)
 

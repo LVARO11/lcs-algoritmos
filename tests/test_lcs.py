@@ -1,4 +1,4 @@
-"""Pruebas de las tres versiones. Se ejecutan con: python3 -m unittest -v"""
+"""Pruebas de las tres LCS."""
 import itertools
 import random
 import unittest
@@ -8,7 +8,7 @@ from lcs_algoritmos import (VERSIONES, es_subsecuencia, lcs_dinamica,
 
 
 def lcs_fuerza_bruta(x, y):
-    """Longitud de la LCS probando todas las subsecuencias de x (solo cadenas cortas)."""
+    """Longitud óptima a fuerza bruta. Solo sirve con cadenas cortas."""
     for k in range(len(x), -1, -1):
         for indices in itertools.combinations(range(len(x)), k):
             if es_subsecuencia("".join(x[i] for i in indices), y):
@@ -24,7 +24,7 @@ class CasosConocidos(unittest.TestCase):
         ("A", "A", 1),
         ("A", "B", 0),
         ("ABC", "DEF", 0),
-        ("ABCBDAB", "BDCABA", 4),      # ejemplo clásico de Cormen et al.
+        ("ABCBDAB", "BDCABA", 4),      # el del Cormen
         ("AGGTAB", "GXTXAYB", 4),      # GTAB
         ("GATTACA", "GATTACA", 7),
         ("XMJYAUZ", "MZJAWXU", 4),     # MJAU
@@ -42,7 +42,7 @@ class CasosConocidos(unittest.TestCase):
 
 class ComparacionAleatoria(unittest.TestCase):
     def test_coinciden_con_fuerza_bruta(self):
-        """En cadenas cortas, las tres versiones dan la longitud óptima."""
+        """En cadenas cortas sale la longitud óptima."""
         rnd = random.Random(1)
         for _ in range(150):
             x = "".join(rnd.choice("ACGT") for _ in range(rnd.randint(0, 9)))
@@ -55,7 +55,7 @@ class ComparacionAleatoria(unittest.TestCase):
                     self.assertTrue(es_subsecuencia(r, x) and es_subsecuencia(r, y))
 
     def test_b_y_c_en_cadenas_largas(self):
-        """B y C coinciden en longitud en cadenas de cientos de símbolos."""
+        """B y C coinciden en cadenas largas."""
         rnd = random.Random(2)
         for n, m, alfabeto in [(300, 200, "ACGT"), (257, 400, "AB"), (500, 500, "ACGT")]:
             x = "".join(rnd.choice(alfabeto) for _ in range(n))
@@ -74,7 +74,7 @@ class PiezasInternas(unittest.TestCase):
         self.assertEqual(ultima_fila(x, y), L[-1])
 
     def test_llamadas_peor_caso(self):
-        """Sin caracteres comunes, la versión A hace exactamente 2*C(n+m, n) - 1 llamadas."""
+        """Sin letras en común, A hace 2*C(n+m, n) - 1 llamadas."""
         from math import comb
         for n, m in [(1, 1), (3, 2), (5, 5), (8, 6)]:
             contador = [0]

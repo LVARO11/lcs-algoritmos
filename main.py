@@ -1,7 +1,6 @@
-"""Punto de entrada único: pruebas, cuadrícula, experimentos y gráficas.
+"""Lanza pruebas, cuadrícula, experimentos y gráficas.
 
-    python3 main.py            # ejecución completa (unos minutos)
-    python3 main.py --rapido   # comprobación rápida con tamaños pequeños
+python3 main.py --rapido hace una pasada corta.
 """
 import subprocess
 import sys

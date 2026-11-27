@@ -1,12 +1,7 @@
-"""Experimentos: tiempo de CPU y memoria máxima de las tres versiones.
+"""Mide CPU y memoria de A, B y C.
 
-Cada medida se hace en un proceso hijo nuevo, para que la memoria de una
-ejecución no contamine la siguiente. El hijo:
-  1. ejecuta la versión `reps` veces y guarda la mediana de time.process_time();
-  2. lee el pico de memoria residente del proceso (ru_maxrss);
-  3. vuelve a ejecutarla una vez con tracemalloc para medir el pico de memoria
-     reservada por el propio algoritmo (sin contar el intérprete).
-Los resultados se guardan en resultados/mediciones.csv.
+Cada medida va en un proceso aparte para no mezclar la memoria.
+El CSV queda en resultados/mediciones.csv.
 """
 import csv
 import json
@@ -55,7 +50,7 @@ def rss_mib():
 
 
 def medir_en_este_proceso(version, ruta, reps):
-    """Lo que ejecuta el proceso hijo. Devuelve un dict con las medidas."""
+    """Mide una versión en este proceso."""
     x, y = ruta.read_text(encoding="utf-8").split("\n")[:2]
     funcion = VERSIONES[version]
     rss_base = rss_mib()
@@ -95,7 +90,7 @@ def medir_en_este_proceso(version, ruta, reps):
 
 
 def medir(version, ruta, reps):
-    """Lanza un proceso hijo que mide una versión sobre una pareja."""
+    """Lanza un hijo que mide una pareja."""
     salida = subprocess.run(
         [sys.executable, str(CARPETA / "experimentos.py"), "--hijo", version, str(ruta), str(reps)],
         capture_output=True, text=True,
@@ -142,7 +137,7 @@ def ejecutar(rapido=False):
 
 
 def comprobar_coherencia(filas):
-    """Todas las versiones deben dar una LCS válida y de la misma longitud por pareja."""
+    """Comprueba que todas dan la misma longitud."""
     longitudes = {}
     for f in filas:
         assert f["lcs_valida"], f"LCS no válida: {f}"
