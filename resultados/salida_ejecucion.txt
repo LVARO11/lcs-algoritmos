@@ -6,7 +6,7 @@ Código de lista 3: matriz 4×5, suma máxima 45 (3+7+4+8+7+9+2+5), camino [(0, 
   Voraz (vecino mayor): 44 (no es óptimo).
   Recursión ingenua: 125 llamadas (f(0,0) se calcula 35 veces); PD: 20 celdas.
 
-======= Salida anterior de los experimentos de LCS (sin repetir las medidas) =======
+--- experimentos de LCS ---
 python3 main.py
 .....
 ----------------------------------------------------------------------
@@ -52,6 +52,6 @@ Exponentes estimados (pendiente log-log entre n = 500 y n = 4000):
   C_dinamica    tiempo ~ n^2.09   memoria ~ n^2.26
   A_recursiva: las llamadas crecen ~x2.67 por cada símbolo más; 75 ns por llamada; extrapolado a n = 1000: ~10^427 llamadas
   Comprobado: en cada pareja todas las versiones dan una LCS válida de igual longitud.
-  Resultados en /workspace/estudio/bloque2/DAA_Act1/resultados/mediciones.csv
+  Resultados en resultados/mediciones.csv
 
 3) Gráficas

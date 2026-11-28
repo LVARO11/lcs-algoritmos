@@ -1,8 +1,8 @@
-# DAA · Actividad 1 · Subsecuencia común más larga (LCS)
+# LCS: actividad 1 de DAA
 
-Álvaro Santiago Amador. Diseño Avanzado de Algoritmos, Grado en Informática (UNIPRO).
+Álvaro Santiago Amador, Grado en Informática (UNIPRO).
 
-Tres formas de calcular la LCS de dos cadenas y su comparación de tiempo de CPU y memoria:
+Tres versiones de la LCS de dos cadenas, comparando tiempo de CPU y memoria:
 
 | Versión | Función | Técnica | Tiempo | Memoria |
 |---|---|---|---|---|
@@ -10,29 +10,29 @@ Tres formas de calcular la LCS de dos cadenas y su comparación de tiempo de CPU
 | B | `lcs_hirschberg` | divide y vencerás de Hirschberg | Θ(n·m) | O(min(n, m)) para las filas de la PD |
 | C | `lcs_dinamica` | programación dinámica tabular + reconstrucción | Θ(n·m) | Θ(n·m) |
 
-No se usa ninguna librería de LCS. Las tres funciones devuelven la subsecuencia, no solo la longitud.
+No uso ninguna librería de LCS. Las tres devuelven la subsecuencia, no solo la longitud.
 
-En la clase del 24/11 se añadió también el camino de suma máxima en una cuadrícula (`cuadricula.py`): recursión ingenua frente a PD tabular, con el dataset `datos/dataset_alumnos.csv` (código de lista 1 a 5). Uso la fila 3 (`CODIGO_LISTA = 3` en ese fichero); con `python3 cuadricula.py --codigo N` se puede probar otra.
+También está la cuadrícula de suma máxima de la clase del 24/11 (`cuadricula.py`), con `datos/dataset_alumnos.csv`. Uso la fila 3 (`CODIGO_LISTA = 3`); otra con `python3 cuadricula.py --codigo N`.
 
 ## Requisitos
 
 - Python 3.8 o posterior.
-- `matplotlib` solo para las gráficas: `pip install -r requirements.txt`. Sin él, todo lo demás funciona.
+- `matplotlib` solo para las gráficas (`pip install -r requirements.txt`).
 
-## Ejecución (un solo comando)
+## Ejecutar
 
 ```bash
 make            # o bien: python3 main.py
 ```
 
-Hace, por este orden:
+Hace esto:
 
 1. Pruebas de corrección (`tests/test_lcs.py` y `tests/test_cuadricula.py`).
 2. Cuadrícula de suma máxima (ejemplo 3×3 de clase y dataset de alumnos).
 3. Experimentos (`experimentos.py`): genera las parejas en `datos/`, mide cada versión en un proceso nuevo y escribe `resultados/mediciones.csv`.
 4. Gráficas (`graficas.py`): `resultados/fig_tiempo_memoria.png` y `resultados/fig_peor_caso_A.png`, y saca por pantalla los exponentes estimados.
 
-La ejecución completa tarda unos minutos, sobre todo por la versión A con n = 20. Otros objetivos:
+Tarda unos minutos, casi todo es la versión A con n = 20. A no se lanza con n = 1000: pasa el límite de recursión de Python y, aunque no lo pasara, no acabaría nunca (con n = 22 ya son unos 6 minutos). Otros objetivos:
 
 ```bash
 make rapido       # lo mismo con tamaños pequeños, en segundos
