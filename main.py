@@ -26,13 +26,13 @@ def main():
 
     print("\n3) Experimentos (tiempo de CPU y memoria máxima)")
     ruta_csv = experimentos.ejecutar(rapido=rapido)
-    print(f"  Resultados en {ruta_csv}")
+    print(f"  Resultados en {ruta_csv.relative_to(CARPETA)}")
 
     print("\n4) Gráficas")
     try:
-        import matplotlib  # noqa: F401  (solo se usa para dibujar)
+        import matplotlib  # solo miro si está
     except ImportError:
-        print("  matplotlib no está instalado: se omiten las gráficas (pip install matplotlib).")
+        print("  sin matplotlib no hay gráficas (pip install matplotlib)")
         return
     subprocess.run([sys.executable, str(CARPETA / "graficas.py")] + (["--rapido"] if rapido else []), check=True)
 

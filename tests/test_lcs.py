@@ -42,7 +42,6 @@ class CasosConocidos(unittest.TestCase):
 
 class ComparacionAleatoria(unittest.TestCase):
     def test_coinciden_con_fuerza_bruta(self):
-        """En cadenas cortas sale la longitud óptima."""
         rnd = random.Random(1)
         for _ in range(150):
             x = "".join(rnd.choice("ACGT") for _ in range(rnd.randint(0, 9)))
@@ -55,7 +54,6 @@ class ComparacionAleatoria(unittest.TestCase):
                     self.assertTrue(es_subsecuencia(r, x) and es_subsecuencia(r, y))
 
     def test_b_y_c_en_cadenas_largas(self):
-        """B y C coinciden en cadenas largas."""
         rnd = random.Random(2)
         for n, m, alfabeto in [(300, 200, "ACGT"), (257, 400, "AB"), (500, 500, "ACGT")]:
             x = "".join(rnd.choice(alfabeto) for _ in range(n))
@@ -74,7 +72,7 @@ class PiezasInternas(unittest.TestCase):
         self.assertEqual(ultima_fila(x, y), L[-1])
 
     def test_llamadas_peor_caso(self):
-        """Sin letras en común, A hace 2*C(n+m, n) - 1 llamadas."""
+        # sin letras en común: 2*C(n+m, n) - 1 llamadas
         from math import comb
         for n, m in [(1, 1), (3, 2), (5, 5), (8, 6)]:
             contador = [0]

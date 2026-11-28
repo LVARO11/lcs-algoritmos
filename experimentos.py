@@ -50,7 +50,6 @@ def rss_mib():
 
 
 def medir_en_este_proceso(version, ruta, reps):
-    """Mide una versión en este proceso."""
     x, y = ruta.read_text(encoding="utf-8").split("\n")[:2]
     funcion = VERSIONES[version]
     rss_base = rss_mib()
@@ -90,7 +89,7 @@ def medir_en_este_proceso(version, ruta, reps):
 
 
 def medir(version, ruta, reps):
-    """Lanza un hijo que mide una pareja."""
+    # un proceso nuevo por medida, si no la memoria se mezcla
     salida = subprocess.run(
         [sys.executable, str(CARPETA / "experimentos.py"), "--hijo", version, str(ruta), str(reps)],
         capture_output=True, text=True,
@@ -105,7 +104,7 @@ def ejecutar(rapido=False):
     RESULTADOS.mkdir(exist_ok=True)
     con_a, sin_a, peor = TAMANOS_CON_A, TAMANOS_SIN_A, TAMANOS_PEOR_CASO_A
     reps = REPETICIONES
-    if rapido:  # para probar que todo funciona en pocos segundos
+    if rapido:  # para probar rápido
         con_a, sin_a, peor, reps = [6, 8, 10], [100, 200], [4, 6], 1
 
     trabajos = []
@@ -137,14 +136,13 @@ def ejecutar(rapido=False):
 
 
 def comprobar_coherencia(filas):
-    """Comprueba que todas dan la misma longitud."""
     longitudes = {}
     for f in filas:
         assert f["lcs_valida"], f"LCS no válida: {f}"
         longitudes.setdefault((f["serie"], f["n"]), set()).add(f["long_lcs"])
     distintas = {k: v for k, v in longitudes.items() if len(v) > 1}
     assert not distintas, f"Longitudes distintas entre versiones: {distintas}"
-    print("  Comprobado: en cada pareja todas las versiones dan una LCS válida de igual longitud.")
+    print("  ok: todas las versiones dan la misma longitud")
 
 
 if __name__ == "__main__":

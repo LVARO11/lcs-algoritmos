@@ -45,7 +45,6 @@ class DatasetAlumnos(unittest.TestCase):
                 self.assertEqual(suma_camino(grid, r["camino"]), r["optimo"])
 
     def test_voraz_no_siempre_optimo(self):
-        """El voraz falla en algún caso."""
         fallos = []
         for codigo in range(1, 6):
             r = resumir(cargar_matriz(codigo))

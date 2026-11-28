@@ -58,7 +58,6 @@ def build_dp_table(grid):
 
 
 def max_path_sum(grid):
-    """Suma máxima con la tabla. Tiempo y memoria Θ(m·n)."""
     dp = build_dp_table(grid)
     return dp[-1][-1] if dp else 0
 
@@ -129,7 +128,6 @@ def codigos_disponibles(ruta=None):
 
 
 def resumir(grid, etiqueta=""):
-    """PD, recursión si cabe, voraz y el camino."""
     dp = build_dp_table(grid)
     optimo = dp[-1][-1]
     camino = reconstruir_camino(grid, dp)
@@ -175,7 +173,6 @@ def texto_resumen(r):
 
 
 def ejecutar(codigo=None):
-    """Imprime el ejemplo de clase y la fila del dataset."""
     print(texto_resumen(resumir(EJEMPLO_CLASE, "Ejemplo de clase 3×3")))
     codigo = CODIGO_LISTA if codigo is None else codigo
     if codigo is not None:
